@@ -1,9 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, messagebox, scrolledtext
-import threading
 
-from .config_panel import ConfigPanel
-from ..core.config_manager import ConfigManager
+from core.config_manager import ConfigManager
+from gui.config_panel import ConfigPanel
 
 
 class MainWindow:
@@ -11,11 +10,10 @@ class MainWindow:
     
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("Ghost GPT Open — Конфигурация")
+        self.root.title("Free Interview Assistant — Конфигурация")
         self.root.geometry("700x600")
         self.root.minsize(600, 500)
         
-        # Менеджер конфигурации
         self.config = ConfigManager()
         
         self._create_ui()
@@ -25,22 +23,22 @@ class MainWindow:
         header = ttk.Frame(self.root)
         header.pack(fill="x", padx=10, pady=10)
         
-        ttk.Label(header, text="👻 Ghost GPT Open", font=("Segoe UI", 16, "bold")).pack(side="left")
+        ttk.Label(header, text="🎤 Free Interview Assistant", font=("Segoe UI", 16, "bold")).pack(side="left")
         ttk.Label(header, text="v0.1.0 | Open Source", foreground="gray").pack(side="left", padx=10)
         
         # Панель настроек
         self.config_panel = ConfigPanel(self.root, self.config)
         self.config_panel.pack(fill="both", expand=True, padx=10, pady=5)
         
-        # Кнопки действий
+        # Кнопки
         buttons = ttk.Frame(self.root)
         buttons.pack(fill="x", padx=10, pady=10)
         
-        ttk.Button(buttons, text="💾 Сохранить настройки", command=self._save_config).pack(side="left", padx=5)
-        ttk.Button(buttons, text="▶️ Запустить ассистента", command=self._launch_assistant).pack(side="left", padx=5)
+        ttk.Button(buttons, text="💾 Сохранить", command=self._save_config).pack(side="left", padx=5)
+        ttk.Button(buttons, text="▶️ Запустить", command=self._launch).pack(side="left", padx=5)
         ttk.Button(buttons, text="❌ Выход", command=self.root.quit).pack(side="right", padx=5)
         
-        # Статусная строка
+        # Статус
         self.status_var = tk.StringVar(value="Готов")
         ttk.Label(self.root, textvariable=self.status_var, relief="sunken").pack(fill="x", side="bottom")
         
@@ -52,42 +50,37 @@ class MainWindow:
         self.log_text.pack(fill="x", padx=2, pady=2)
     
     def _save_config(self):
-        """Сохранение конфигурации"""
         if self.config_panel.save_all():
-            self.status_var.set("✅ Настройки сохранены")
+            self.status_var.set("✅ Сохранено")
             self._log("Конфигурация сохранена")
-            
-            # Показываем промпт
             prompt = self.config.get_prompt_content()
-            self._log(f"Загружен промпт ({len(prompt)} символов)")
+            self._log(f"Промпт: {len(prompt)} символов")
         else:
-            self.status_var.set("❌ Ошибка сохранения")
+            self.status_var.set("❌ Ошибка")
     
-    def _launch_assistant(self):
-        """Запуск основного цикла ассистента"""
+    def _launch(self):
         if not self.config_panel.save_all():
             return
         
-        self._log("Запуск ассистента...")
-        self._log(f"Провайдер: {self.config.config.provider_type}")
-        
-        # Здесь будет вызов основного модуля (в следующей итерации)
-        messagebox.showinfo("Запуск", "Ассистент запускается...\n\n(В следующем модуле добавим интеграцию)")
+        self._log(f"Запуск с провайдером: {self.config.config.provider_type}")
+        messagebox.showinfo("Запуск", "Ассистент запускается...\n(Следующий модуль)")
     
     def _log(self, message: str):
-        """Добавление в лог"""
         self.log_text.configure(state="normal")
         self.log_text.insert("end", f"{message}\n")
         self.log_text.see("end")
         self.log_text.configure(state="disabled")
     
     def run(self):
-        """Запуск главного цикла"""
         self.root.mainloop()
 
 
 def main():
-    """Точка входа для GUI"""
+/*************  ✨ Windsurf Command ⭐  *************/
+    """
+    Запуск приложения
+    """
+/*******  95407ae4-8ef7-493c-9ef7-5798bea8c311  *******/
     app = MainWindow()
     app.run()
 

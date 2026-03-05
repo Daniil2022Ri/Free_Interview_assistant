@@ -1,5 +1,5 @@
 import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
+from tkinter import ttk, filedialog
 import os
 
 
@@ -14,7 +14,6 @@ class FileLoaderFrame(ttk.LabelFrame):
         self._load_current_path()
     
     def _create_widgets(self):
-        # Путь к файлу
         self.path_var = tk.StringVar()
         
         row = ttk.Frame(self)
@@ -26,7 +25,7 @@ class FileLoaderFrame(ttk.LabelFrame):
         ttk.Button(row, text="Обзор...", command=self._browse_file).pack(side="left", padx=(5, 0))
         ttk.Button(row, text="✕ Очистить", command=self._clear_file).pack(side="left", padx=(5, 0))
         
-        # Превью содержимого
+        # Превью
         preview_frame = ttk.LabelFrame(self, text="Превью (первые 500 символов)")
         preview_frame.pack(fill="both", expand=True, padx=5, pady=5)
         
@@ -38,7 +37,6 @@ class FileLoaderFrame(ttk.LabelFrame):
         ttk.Label(self, textvariable=self.status_var, foreground="gray").pack(anchor="w", padx=5, pady=(0, 5))
     
     def _load_current_path(self):
-        """Загрузка текущего пути из конфига"""
         path = self.config.config.prompt_file_path
         if path and os.path.exists(path):
             self.path_var.set(path)
@@ -46,12 +44,7 @@ class FileLoaderFrame(ttk.LabelFrame):
             self.status_var.set(f"✅ Загружен: {os.path.basename(path)}")
     
     def _browse_file(self):
-        """Диалог выбора файла"""
-        filetypes = [
-            ("Текстовые файлы", "*.txt"),
-            ("Markdown", "*.md"),
-            ("Все файлы", "*.*")
-        ]
+        filetypes = [("Текстовые файлы", "*.txt"), ("Markdown", "*.md"), ("Все файлы", "*.*")]
         
         path = filedialog.askopenfilename(
             title="Выберите файл с системным промптом",
@@ -63,10 +56,9 @@ class FileLoaderFrame(ttk.LabelFrame):
             self.path_var.set(path)
             self.config.config.prompt_file_path = path
             self._update_preview(path)
-            self.status_var.set(f"✅ Выбран: {os.path.basename(path)} ({os.path.getsize(path)} байт)")
+            self.status_var.set(f"✅ Выбран: {os.path.basename(path)}")
     
     def _clear_file(self):
-        """Очистка выбора"""
         self.path_var.set("")
         self.config.config.prompt_file_path = ""
         self.preview_text.configure(state="normal")
@@ -75,11 +67,10 @@ class FileLoaderFrame(ttk.LabelFrame):
         self.status_var.set("Файл не выбран (будет использован промпт по умолчанию)")
     
     def _update_preview(self, path: str):
-        """Обновление превью"""
         try:
             with open(path, "r", encoding="utf-8") as f:
-                content = f.read(500)  # Только начало
-                if len(f.read(1)) > 0:  # Проверяем, есть ли ещё
+                content = f.read(500)
+                if len(f.read(1)) > 0:
                     content += "\n\n... (файл продолжается)"
         except Exception as e:
             content = f"❌ Ошибка чтения: {e}"
@@ -90,5 +81,4 @@ class FileLoaderFrame(ttk.LabelFrame):
         self.preview_text.configure(state="disabled")
     
     def get_path(self) -> str:
-        """Возвращает текущий путь"""
         return self.path_var.get()

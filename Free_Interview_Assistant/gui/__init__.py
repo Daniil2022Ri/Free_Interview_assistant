@@ -1,6 +1,5 @@
 from .main_window import MainWindow, main
 from .config_panel import ConfigPanel
-from gui.file_loader import FileLoaderFrame
-self.file_frame = FileLoaderFrame(self, config_manager)
+from .file_loader import FileLoaderFrame
 
 __all__ = ["MainWindow", "main", "ConfigPanel", "FileLoaderFrame"]
